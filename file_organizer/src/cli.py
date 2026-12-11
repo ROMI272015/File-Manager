@@ -3,9 +3,9 @@ import sys
 from pathlib import Path
 from typing import List, Tuple
 
-from .organizer import FileOrganizer
-from .undo import HistoryLogger
-from .explorer import FileExplorer
+from organizer import FileOrganizer
+from undo import HistoryLogger
+from explorer import FileExplorer
 
 
 def format_size(size_bytes: int) -> str:
@@ -18,7 +18,7 @@ def format_size(size_bytes: int) -> str:
 
 
 def handle_organize(args: argparse.Namespace):
-    target = Path(args.directory)
+    target = Path(args.directory).resolve()
     organizer = FileOrganizer(
         target,
         by_date=args.by_date,
@@ -48,7 +48,7 @@ def handle_organize(args: argparse.Namespace):
 
 
 def handle_undo(args: argparse.Namespace):
-    target = Path(args.directory)
+    target = Path(args.directory).resolve()
     logger = HistoryLogger(target)
 
     print(f"{'Previewing undo' if args.dry_run else 'Undoing last run'}: {target}")
@@ -65,7 +65,7 @@ def handle_undo(args: argparse.Namespace):
 
 
 def handle_stats(args: argparse.Namespace):
-    target = Path(args.directory)
+    target = Path(args.directory).resolve()
     explorer = FileExplorer(target)
     print(f"Analyzing: {target}...\n")
     stats = explorer.get_stats()
@@ -84,7 +84,7 @@ def handle_stats(args: argparse.Namespace):
 
 
 def handle_clean(args: argparse.Namespace):
-    target = Path(args.directory)
+    target = Path(args.directory).resolve()
     explorer = FileExplorer(target)
 
     print(f"Scanning for duplicates in {target}...")
@@ -109,7 +109,7 @@ def handle_clean(args: argparse.Namespace):
 
 
 def handle_search(args: argparse.Namespace):
-    target = Path(args.directory)
+    target = Path(args.directory).resolve()
     explorer = FileExplorer(target)
     print(f"Searching in {target}...")
 

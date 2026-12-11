@@ -41,7 +41,7 @@ class FileExplorer:
                     stats["total_files"] += 1
 
                     # Track in category stats (import helper from organizer)
-                    from .organizer import get_category
+                    from organizer import get_category
                     cat = get_category(file_path)
                     stats["categories"][cat] = stats["categories"].get(cat, 0) + size
 

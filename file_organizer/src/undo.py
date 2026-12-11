@@ -21,7 +21,7 @@ class HistoryLogger:
             return
 
         records = [
-            {"src": str(src.resolve()), "dest": str(dest.resolve())}
+            {"src": str(Path(src).resolve()), "dest": str(Path(dest).resolve())}
             for src, dest in moves
         ]
 
